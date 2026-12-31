@@ -1,0 +1,33 @@
+name: Receive Trigger From Repository A
+
+on:
+  repository_dispatch:
+    types:
+      - deploy_application
+
+jobs:
+  receive-trigger:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout Repository B
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Display information from Repository A
+      - name: Display Trigger Information
+        env:
+          SOURCE_REPO: ${{ github.event.client_payload.repository }}
+          SOURCE_BRANCH: ${{ github.event.client_payload.branch }}
+          SOURCE_SHA: ${{ github.event.client_payload.sha }}
+        run: |
+          echo "Workflow triggered successfully!"
+          echo "Source Repository: $SOURCE_REPO"
+          echo "Branch: $SOURCE_BRANCH"
+          echo "Commit SHA: $SOURCE_SHA"
+
+      # Step 3: Simulate Application Deployment
+      - name: Simulate Deployment
+        run: |
+          echo "Starting application deployment..."
+          echo "Application deployment completed!"
